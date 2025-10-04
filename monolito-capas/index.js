@@ -1,12 +1,23 @@
-const express = require("express");
+const express = require('express');
 const app = express();
-const port = 5002;
+const PORT = 5002;
 
+// Middleware para parsear JSON
 app.use(express.json());
 
-const studentsRoute = require("./routes/students");
-app.use("/students", studentsRoute);
+// Importar rutas
+const studentRoutes = require('./routes/students');
+const cursoRoutes = require('./routes/cursos');
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+// Usar rutas
+app.use('/api/estudiantes', studentRoutes);
+app.use('/api/cursos', cursoRoutes);
+
+// Ruta de prueba
+app.get('/', (req, res) => {
+    res.json({ message: 'API funcionando' });
+});
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
 });
