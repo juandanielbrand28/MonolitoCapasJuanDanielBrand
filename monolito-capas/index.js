@@ -2,7 +2,7 @@ const express = require('express');
 const app = express();
 const PORT = 5002;
 
-// Middleware para parsear JSON
+
 app.use(express.json());
 
 // Importar rutas
